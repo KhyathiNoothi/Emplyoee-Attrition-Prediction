@@ -2,95 +2,862 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Employee Attrition Predictor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttritionSense — Employee Attrition Prediction &amp; Risk Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-   
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <h1>Employee Attrition Predictor</h1>
-        <form id="predictForm">
+    <!-- Authentication View -->
+    <div id="authScreen" class="auth-screen">
+        <div class="auth-shell">
+            <div class="auth-brand-panel">
+                <div class="brand-row">
+                    <div class="brand-mark" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20V10"></path>
+                            <path d="M18 20V4"></path>
+                            <path d="M6 20v-4"></path>
+                        </svg>
+                    </div>
+                    <span class="brand-name">AttritionSense</span>
+                    <span class="chip chip-indigo">ML v2.0</span>
+                </div>
+                <h1 class="auth-hero-title">Explainable Employee Retention Intelligence</h1>
+                <p class="auth-hero-copy">
+                    Predict attrition risk using tuned XGBoost classification with TreeSHAP explanations,
+                    personalized retention actions, role-based dashboards, and automated drift monitoring.
+                </p>
 
-            <div class="form-grid">
-    <div class="field">
-        <label>OverTime</label>
-        <select name="OverTime">
-            <option>No</option>
-            <option>Yes</option>
-        </select>
-    </div>
-    <div class="field">
-        <label>Job Level (1-5)</label>
-        <input type="number" name="JobLevel" min="1" max="5" value="2" required>
-    </div>
-    <div class="field">
-        <label>Job Role</label>
-        <select name="JobRole">
-            <option>Sales Executive</option>
-            <option>Research Scientist</option>
-            <option>Laboratory Technician</option>
-            <option>Manufacturing Director</option>
-            <option>Healthcare Representative</option>
-            <option>Manager</option>
-            <option>Sales Representative</option>
-            <option>Research Director</option>
-            <option>Human Resources</option>
-        </select>
-    </div>
-    <div class="field">
-        <label>Stock Option Level (0-3)</label>
-        <input type="number" name="StockOptionLevel" min="0" max="3" value="1" required>
-    </div>
-    <div class="field">
-        <label>Department</label>
-        <select name="Department">
-            <option>Sales</option>
-            <option>Research & Development</option>
-            <option>Human Resources</option>
-        </select>
-    </div>
-    <div class="field">
-        <label>Total Working Years</label>
-        <input type="number" name="TotalWorkingYears" value="8" required>
-    </div>
-    <div class="field">
-        <label>Years With Current Manager</label>
-        <input type="number" name="YearsWithCurrManager" value="3" required>
-    </div>
-    <div class="field">
-        <label>Monthly Income</label>
-        <input type="number" name="MonthlyIncome" value="5000" required>
-    </div>
-    <div class="field">
-        <label>Years In Current Role</label>
-        <input type="number" name="YearsInCurrentRole" value="3" required>
-    </div>
-    <div class="field">
-        <label>Work Life Balance (1-4)</label>
-        <input type="number" name="WorkLifeBalance" min="1" max="4" value="3" required>
-    </div>
-    <div class="field">
-        <label>Num Companies Worked</label>
-        <input type="number" name="NumCompaniesWorked" value="2" required>
-    </div>
-    <div class="field">
-        <label>Education Field</label>
-        <select name="EducationField">
-            <option>Life Sciences</option>
-            <option>Medical</option>
-            <option>Marketing</option>
-            <option>Technical Degree</option>
-            <option>Human Resources</option>
-            <option>Other</option>
-        </select>
-    </div>
-</div>
-<button type="submit">Predict</button>
-        </form>
+                <div class="auth-feature-list">
+                    <div class="auth-feature-item">
+                        <span class="feature-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                        </span>
+                        <div>
+                            <strong>TreeSHAP Explainability</strong>
+                            <p>See exact risk drivers and tailored retention steps for every employee.</p>
+                        </div>
+                    </div>
+                    <div class="auth-feature-item">
+                        <span class="feature-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </span>
+                        <div>
+                            <strong>Role-Based Access Control</strong>
+                            <p>Tailored workspaces for Employees, HR Managers, and Administrators.</p>
+                        </div>
+                    </div>
+                    <div class="auth-feature-item">
+                        <span class="feature-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                        </span>
+                        <div>
+                            <strong>Automated Model Monitoring</strong>
+                            <p>Track latency, input feature drift, and real-world outcome feedback.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        <div id="result" class="result"></div>
+            <div class="auth-card">
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">Sign In</button>
+                    <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">Create Account</button>
+                </div>
+
+                <div id="authError" class="inline-alert alert-error hidden" role="alert"></div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form">
+                    <div class="field">
+                        <label for="loginEmail">Work Email</label>
+                        <input id="loginEmail" type="email" placeholder="hr@attritionsense.local" autocomplete="username" required>
+                    </div>
+                    <div class="field">
+                        <label for="loginPassword">Password</label>
+                        <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+
+                    <div class="demo-picker">
+                        <div class="demo-picker-title">Quick Demo Accounts</div>
+                        <div class="demo-grid">
+                            <button type="button" class="demo-card" data-demo-email="admin@attritionsense.local" data-demo-pass="Admin@123">
+                                <span class="role-badge role-admin">Admin</span>
+                                <small>Full + Monitoring</small>
+                            </button>
+                            <button type="button" class="demo-card" data-demo-email="hr@attritionsense.local" data-demo-pass="HrManager@123">
+                                <span class="role-badge role-hr_manager">HR Manager</span>
+                                <small>Risk Dashboard</small>
+                            </button>
+                            <button type="button" class="demo-card" data-demo-email="employee@attritionsense.local" data-demo-pass="Employee@123">
+                                <span class="role-badge role-employee">Employee</span>
+                                <small>Self-Check Only</small>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form hidden">
+                    <div class="field">
+                        <label for="regName">Full Name</label>
+                        <input id="regName" type="text" placeholder="Jordan Lee" required>
+                    </div>
+                    <div class="field">
+                        <label for="regEmail">Work Email</label>
+                        <input id="regEmail" type="email" placeholder="jordan@company.com" required>
+                    </div>
+                    <div class="field">
+                        <label for="regDept">Department</label>
+                        <select id="regDept">
+                            <option>Research &amp; Development</option>
+                            <option>Sales</option>
+                            <option>Human Resources</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="regPassword">Password (min 6 characters)</label>
+                        <input id="regPassword" type="password" minlength="6" placeholder="Create a secure password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Create Employee Account</button>
+                    <p class="form-footnote">New self-registered accounts receive the standard <strong>Employee</strong> role.</p>
+                </form>
+            </div>
+        </div>
     </div>
 
-     <script src="script.js"></script>
+    <!-- Main Authenticated Application Shell -->
+    <div id="appShell" class="app-shell hidden">
+        <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+        <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+            <div class="sidebar-header">
+                <div class="brand-row">
+                    <div class="brand-mark" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20V10"></path>
+                            <path d="M18 20V4"></path>
+                            <path d="M6 20v-4"></path>
+                        </svg>
+                    </div>
+                    <span class="brand-name">AttritionSense</span>
+                </div>
+                <button type="button" id="sidebarClose" class="icon-btn mobile-only" aria-label="Close navigation">&times;</button>
+            </div>
+
+            <nav class="nav-list">
+                <button type="button" class="nav-item active" data-view="predict">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                    <span>Predict Risk</span>
+                </button>
+                <button type="button" class="nav-item" data-view="dashboard" data-roles="hr_manager,admin">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+                    <span>Risk Dashboard</span>
+                </button>
+                <button type="button" class="nav-item" data-view="explainability">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <span>Explainability</span>
+                </button>
+                <button type="button" class="nav-item" data-view="monitoring" data-roles="hr_manager,admin">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    <span>Model Monitoring</span>
+                </button>
+                <button type="button" class="nav-item" data-view="admin" data-roles="admin">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <span>Admin &amp; Access</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <div id="userAvatar" class="user-avatar">A</div>
+                    <div class="user-info">
+                        <div id="userName" class="user-name">User</div>
+                        <div id="userEmail" class="user-email">email@example.com</div>
+                        <span id="userRoleBadge" class="role-badge role-employee">Employee</span>
+                    </div>
+                </div>
+                <button type="button" id="logoutBtn" class="btn btn-ghost btn-full">Sign Out</button>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" id="menuToggle" class="icon-btn mobile-only" aria-label="Open navigation">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                    <div>
+                        <h2 id="viewTitle" class="topbar-title">Predict Attrition Risk</h2>
+                        <p id="viewSubtitle" class="topbar-subtitle">Assess an employee profile with real-time TreeSHAP explanations</p>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <span id="modelPill" class="status-pill status-healthy">
+                        <span class="status-dot"></span>
+                        <span id="modelPillText">XGBoost Ready</span>
+                    </span>
+                </div>
+            </header>
+
+            <main class="content">
+                <!-- VIEW 1: Predict -->
+                <section id="view-predict" class="view active">
+                    <div class="predict-layout">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Employee Profile</h3>
+                                    <p class="card-desc">Enter the 12 core predictors or load a sample profile.</p>
+                                </div>
+                                <div class="preset-group">
+                                    <button type="button" class="btn btn-soft btn-sm" data-preset="high">High Risk</button>
+                                    <button type="button" class="btn btn-soft btn-sm" data-preset="medium">Mid-Career</button>
+                                    <button type="button" class="btn btn-soft btn-sm" data-preset="low">Low Risk</button>
+                                </div>
+                            </div>
+
+                            <form id="predictForm">
+                                <div class="form-section-title">Identifier (optional)</div>
+                                <div class="form-grid form-grid-2">
+                                    <div class="field">
+                                        <label for="employee_ref">Employee ID</label>
+                                        <input id="employee_ref" name="employee_ref" type="text" placeholder="e.g. EMP-2041">
+                                    </div>
+                                    <div class="field">
+                                        <label for="employee_name">Employee Name</label>
+                                        <input id="employee_name" name="employee_name" type="text" placeholder="e.g. Ananya Rao">
+                                    </div>
+                                </div>
+
+                                <div class="form-section-title">Role &amp; Organization</div>
+                                <div class="form-grid">
+                                    <div class="field">
+                                        <label for="Department">Department</label>
+                                        <select id="Department" name="Department">
+                                            <option>Sales</option>
+                                            <option selected>Research &amp; Development</option>
+                                            <option>Human Resources</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label for="JobRole">Job Role</label>
+                                        <select id="JobRole" name="JobRole">
+                                            <option>Sales Executive</option>
+                                            <option selected>Research Scientist</option>
+                                            <option>Laboratory Technician</option>
+                                            <option>Manufacturing Director</option>
+                                            <option>Healthcare Representative</option>
+                                            <option>Manager</option>
+                                            <option>Sales Representative</option>
+                                            <option>Research Director</option>
+                                            <option>Human Resources</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label for="EducationField">Education Field</label>
+                                        <select id="EducationField" name="EducationField">
+                                            <option selected>Life Sciences</option>
+                                            <option>Medical</option>
+                                            <option>Marketing</option>
+                                            <option>Technical Degree</option>
+                                            <option>Human Resources</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-section-title">Compensation &amp; Work Schedule</div>
+                                <div class="form-grid">
+                                    <div class="field">
+                                        <label for="MonthlyIncome">Monthly Income ($)</label>
+                                        <input id="MonthlyIncome" name="MonthlyIncome" type="number" min="500" max="100000" value="5000" required>
+                                    </div>
+                                    <div class="field">
+                                        <label for="JobLevel">Job Level (1–5)</label>
+                                        <input id="JobLevel" name="JobLevel" type="number" min="1" max="5" value="2" required>
+                                    </div>
+                                    <div class="field">
+                                        <label for="StockOptionLevel">Stock Option Level (0–3)</label>
+                                        <input id="StockOptionLevel" name="StockOptionLevel" type="number" min="0" max="3" value="1" required>
+                                    </div>
+                                    <div class="field">
+                                        <label for="OverTime">Overtime</label>
+                                        <select id="OverTime" name="OverTime">
+                                            <option value="No" selected>No</option>
+                                            <option value="Yes">Yes</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label for="WorkLifeBalance">Work-Life Balance (1–4)</label>
+                                        <input id="WorkLifeBalance" name="WorkLifeBalance" type="number" min="1" max="4" value="3" required>
+                                    </div>
+                                    <div class="field">
+                                        <label for="NumCompaniesWorked">Companies Worked</label>
+                                        <input id="NumCompaniesWorked" name="NumCompaniesWorked" type="number" min="0" max="25" value="2" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-section-title">Tenure &amp; Leadership</div>
+                                <div class="form-grid">
+                                    <div class="field">
+                                        <label for="TotalWorkingYears">Total Working Years</label>
+                                        <input id="TotalWorkingYears" name="TotalWorkingYears" type="number" min="0" max="60" value="8" required>
+                                    </div>
+                                    <div class="field">
+                                        <label for="YearsInCurrentRole">Years in Current Role</label>
+                                        <input id="YearsInCurrentRole" name="YearsInCurrentRole" type="number" min="0" max="50" value="3" required>
+                                    </div>
+                                    <div class="field">
+                                        <label for="YearsWithCurrManager">Years With Manager</label>
+                                        <input id="YearsWithCurrManager" name="YearsWithCurrManager" type="number" min="0" max="50" value="3" required>
+                                    </div>
+                                </div>
+
+                                <details class="advanced-toggle">
+                                    <summary>Optional Advanced Attributes (override model defaults)</summary>
+                                    <div class="form-grid" style="margin-top: 14px;">
+                                        <div class="field">
+                                            <label for="Age">Age</label>
+                                            <input id="Age" name="Age" type="number" min="18" max="80" value="35">
+                                        </div>
+                                        <div class="field">
+                                            <label for="BusinessTravel">Business Travel</label>
+                                            <select id="BusinessTravel" name="BusinessTravel">
+                                                <option value="Non-Travel">Non-Travel</option>
+                                                <option value="Travel_Rarely" selected>Travel Rarely</option>
+                                                <option value="Travel_Frequently">Travel Frequently</option>
+                                            </select>
+                                        </div>
+                                        <div class="field">
+                                            <label for="DistanceFromHome">Distance From Home</label>
+                                            <input id="DistanceFromHome" name="DistanceFromHome" type="number" min="0" max="200" value="7">
+                                        </div>
+                                        <div class="field">
+                                            <label for="JobSatisfaction">Job Satisfaction (1–4)</label>
+                                            <input id="JobSatisfaction" name="JobSatisfaction" type="number" min="1" max="4" value="3">
+                                        </div>
+                                        <div class="field">
+                                            <label for="EnvironmentSatisfaction">Environment Satisfaction (1–4)</label>
+                                            <input id="EnvironmentSatisfaction" name="EnvironmentSatisfaction" type="number" min="1" max="4" value="3">
+                                        </div>
+                                        <div class="field">
+                                            <label for="MaritalStatus">Marital Status</label>
+                                            <select id="MaritalStatus" name="MaritalStatus">
+                                                <option>Single</option>
+                                                <option selected>Married</option>
+                                                <option>Divorced</option>
+                                            </select>
+                                        </div>
+                                        <div class="field">
+                                            <label for="PercentSalaryHike">Salary Hike (%)</label>
+                                            <input id="PercentSalaryHike" name="PercentSalaryHike" type="number" min="0" max="50" value="14">
+                                        </div>
+                                        <div class="field">
+                                            <label for="YearsAtCompany">Years at Company</label>
+                                            <input id="YearsAtCompany" name="YearsAtCompany" type="number" min="0" max="60" value="5">
+                                        </div>
+                                        <div class="field">
+                                            <label for="YearsSinceLastPromotion">Years Since Promotion</label>
+                                            <input id="YearsSinceLastPromotion" name="YearsSinceLastPromotion" type="number" min="0" max="40" value="1">
+                                        </div>
+                                    </div>
+                                </details>
+
+                                <div class="form-actions">
+                                    <button type="submit" id="predictBtn" class="btn btn-primary btn-lg">
+                                        Analyze Attrition Risk
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Right Panel: Result & Personalized SHAP Explanation -->
+                        <div class="card result-card">
+                            <div id="resultEmpty" class="empty-state">
+                                <div class="empty-icon" aria-hidden="true">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                                </div>
+                                <h3>Ready to Predict</h3>
+                                <p>Fill out the employee profile on the left or pick a preset, then click <strong>Analyze Attrition Risk</strong> to view probability, TreeSHAP feature contributions, and retention guidance.</p>
+                            </div>
+
+                            <div id="resultContent" class="hidden">
+                                <div class="result-top">
+                                    <div>
+                                        <div id="resultMeta" class="result-meta">Assessment</div>
+                                        <h3 id="resultLabel" class="result-label">—</h3>
+                                    </div>
+                                    <span id="resultTierBadge" class="tier-badge tier-low">Low Risk</span>
+                                </div>
+
+                                <div class="gauge-wrap">
+                                    <div class="gauge-numbers">
+                                        <span id="resultProb" class="gauge-prob">0.0%</span>
+                                        <span id="resultThresholdNote" class="gauge-note">Threshold: 41.0%</span>
+                                    </div>
+                                    <div class="gauge-track">
+                                        <div id="gaugeFill" class="gauge-fill" style="width: 0%;"></div>
+                                        <div id="gaugeThreshold" class="gauge-marker" style="left: 41%;"></div>
+                                    </div>
+                                    <div class="gauge-scale">
+                                        <span>0%</span>
+                                        <span>Low Risk</span>
+                                        <span>Elevated Risk</span>
+                                        <span>100%</span>
+                                    </div>
+                                </div>
+
+                                <div class="summary-box">
+                                    <div class="summary-box-title">
+                                        <span>Personalized Explanation</span>
+                                        <span id="resultEngine" class="chip chip-neutral">TreeSHAP</span>
+                                    </div>
+                                    <p id="resultSummary"></p>
+                                </div>
+
+                                <div class="chart-block">
+                                    <div class="chart-block-header">
+                                        <h4>Feature Impact on This Prediction</h4>
+                                        <span class="chart-legend-mini">
+                                            <span class="dot-up"></span> Raises Risk
+                                            <span class="dot-down"></span> Lowers Risk
+                                        </span>
+                                    </div>
+                                    <div class="chart-container chart-sm">
+                                        <canvas id="localShapChart"></canvas>
+                                    </div>
+                                </div>
+
+                                <div class="drivers-split">
+                                    <div>
+                                        <h4 class="mini-heading text-danger">Top Risk Drivers</h4>
+                                        <div id="riskFactorsList" class="factor-pills"></div>
+                                    </div>
+                                    <div>
+                                        <h4 class="mini-heading text-success">Retention Strengths</h4>
+                                        <div id="protectiveFactorsList" class="factor-pills"></div>
+                                    </div>
+                                </div>
+
+                                <div class="recommendations-block">
+                                    <h4 class="mini-heading">Recommended Retention Actions</h4>
+                                    <div id="recommendationsList" class="rec-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- My Recent Self-Checks -->
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="card-header">
+                            <div>
+                                <h3>My Recent Assessments</h3>
+                                <p class="card-desc">Private log of predictions submitted under your account.</p>
+                            </div>
+                            <button type="button" id="refreshMyHistory" class="btn btn-ghost btn-sm">Refresh</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Role</th>
+                                        <th>Department</th>
+                                        <th>Probability</th>
+                                        <th>Risk Tier</th>
+                                        <th>Top Driver</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="myHistoryBody">
+                                    <tr><td colspan="7" class="table-empty">No assessments recorded yet.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 2: Employee Risk Dashboard (HR & Admin) -->
+                <section id="view-dashboard" class="view hidden">
+                    <div class="toolbar">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="dashIncludeSamples" checked>
+                            <span>Include Demo Cohort</span>
+                        </label>
+                        <div class="toolbar-actions">
+                            <button type="button" id="openBatchModalBtn" class="btn btn-soft">
+                                Upload Batch CSV
+                            </button>
+                            <button type="button" id="exportCsvBtn" class="btn btn-primary">
+                                Export Risk Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <span class="kpi-label">Employees Assessed</span>
+                            <strong id="kpiTotal" class="kpi-value">0</strong>
+                            <span id="kpiTotalSub" class="kpi-sub">0 live &bull; 0 demo</span>
+                        </div>
+                        <div class="kpi-card kpi-rose">
+                            <span class="kpi-label">High-Risk Profiles</span>
+                            <strong id="kpiHighRisk" class="kpi-value">0</strong>
+                            <span id="kpiHighRiskSub" class="kpi-sub">Immediate retention focus</span>
+                        </div>
+                        <div class="kpi-card kpi-indigo">
+                            <span class="kpi-label">Average Attrition Risk</span>
+                            <strong id="kpiAvgRisk" class="kpi-value">0%</strong>
+                            <span id="kpiLeaveCount" class="kpi-sub">0 flagged likely to leave</span>
+                        </div>
+                        <div class="kpi-card kpi-amber">
+                            <span class="kpi-label">Overtime Elevated Rate</span>
+                            <strong id="kpiOvertimeRate" class="kpi-value">0%</strong>
+                            <span class="kpi-sub">Of overtime staff flagged</span>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid-3">
+                        <div class="card">
+                            <div class="card-header"><h3>Risk Tier Distribution</h3></div>
+                            <div class="chart-container chart-md"><canvas id="tierDistChart"></canvas></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header"><h3>Avg. Risk by Department</h3></div>
+                            <div class="chart-container chart-md"><canvas id="deptRiskChart"></canvas></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header"><h3>Top Attrition Drivers</h3></div>
+                            <div class="chart-container chart-md"><canvas id="topDriversChart"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header wrap">
+                            <div>
+                                <h3>Employee Risk Register</h3>
+                                <p class="card-desc">Click any row to inspect SHAP explanations and record retention outcomes.</p>
+                            </div>
+                            <div class="filter-bar">
+                                <input type="search" id="dashSearch" placeholder="Search name, ID, role...">
+                                <select id="dashDeptFilter">
+                                    <option value="">All Departments</option>
+                                    <option>Sales</option>
+                                    <option>Research &amp; Development</option>
+                                    <option>Human Resources</option>
+                                </select>
+                                <select id="dashTierFilter">
+                                    <option value="">All Risk Tiers</option>
+                                    <option value="High">High</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Low">Low</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Employee</th>
+                                        <th>Department</th>
+                                        <th>Role</th>
+                                        <th>Overtime</th>
+                                        <th>Income</th>
+                                        <th>Risk Score</th>
+                                        <th>Tier</th>
+                                        <th>Top Driver</th>
+                                        <th>Outcome</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboardTableBody">
+                                    <tr><td colspan="10" class="table-empty">Loading employee assessments...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 3: Interactive Explainability -->
+                <section id="view-explainability" class="view hidden">
+                    <div class="card">
+                        <div class="card-header wrap">
+                            <div>
+                                <h3>Global Feature Importance</h3>
+                                <p class="card-desc">Explore which HR attributes most strongly influence the trained XGBoost model.</p>
+                            </div>
+                            <div class="toolbar-actions">
+                                <div class="segmented" role="group" aria-label="Grouping mode">
+                                    <button type="button" class="seg-btn active" data-imp-mode="grouped">By HR Attribute</button>
+                                    <button type="button" class="seg-btn" data-imp-mode="encoded">Encoded Features</button>
+                                </div>
+                                <select id="impMetricSelect" aria-label="Importance metric">
+                                    <option value="gain" selected>Gain</option>
+                                    <option value="weight">Split Weight</option>
+                                    <option value="cover">Cover</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-container chart-lg">
+                            <canvas id="globalImportanceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="two-col-grid" style="margin-top: 20px;">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Ranked Feature Contribution</h3>
+                                <span id="impEngineChip" class="chip chip-indigo">TreeSHAP</span>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Feature</th>
+                                            <th>Raw Score</th>
+                                            <th>Share</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="importanceTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header"><h3>Model Methodology &amp; Caveats</h3></div>
+                            <div class="info-stack">
+                                <div class="info-block">
+                                    <strong>Algorithm &amp; Imbalance Handling</strong>
+                                    <p>Tuned XGBoost classifier trained with stratified 5-fold CV, <code>scale_pos_weight</code>, and precision-recall threshold optimization (~0.41).</p>
+                                </div>
+                                <div class="info-block">
+                                    <strong>Baseline Benchmark (IBM HR Dataset)</strong>
+                                    <div class="mini-metrics" id="baselineMetricsGrid">
+                                        <div><span>ROC-AUC</span><strong id="bmAuc">0.763</strong></div>
+                                        <div><span>Precision</span><strong id="bmPrec">0.61</strong></div>
+                                        <div><span>Recall</span><strong id="bmRec">0.43</strong></div>
+                                        <div><span>F1 Score</span><strong id="bmF1">0.50</strong></div>
+                                    </div>
+                                </div>
+                                <div class="info-block caution-block">
+                                    <strong>Responsible AI Notice</strong>
+                                    <p>SHAP and importance scores reveal predictive associations relied on by the model — not proof of individual causation. Use predictions to spark supportive stay interviews, never punitive decisions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 4: Automated Model Monitoring -->
+                <section id="view-monitoring" class="view hidden">
+                    <div class="toolbar">
+                        <div id="monitorStatusBanner" class="health-banner health-healthy">
+                            <span class="status-dot"></span>
+                            <strong id="monitorStatusTitle">Checking model health...</strong>
+                        </div>
+                        <label class="toggle-label">
+                            <input type="checkbox" id="monIncludeSamples" checked>
+                            <span>Include Demo Records</span>
+                        </label>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <span class="kpi-label">Predictions Monitored</span>
+                            <strong id="monTotal" class="kpi-value">0</strong>
+                            <span id="monLiveBreakdown" class="kpi-sub">0 live &bull; 0 demo</span>
+                        </div>
+                        <div class="kpi-card kpi-indigo">
+                            <span class="kpi-label">Live Leave Rate</span>
+                            <strong id="monLeaveRate" class="kpi-value">0%</strong>
+                            <span id="monBaseLeave" class="kpi-sub">Baseline: 18.0%</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">Avg / P95 Latency</span>
+                            <strong id="monLatency" class="kpi-value">0 ms</strong>
+                            <span id="monP95" class="kpi-sub">P95: 0 ms</span>
+                        </div>
+                        <div class="kpi-card kpi-amber">
+                            <span class="kpi-label">Overtime Frequency</span>
+                            <strong id="monOvertime" class="kpi-value">0%</strong>
+                            <span id="monBaseOt" class="kpi-sub">Baseline: 28.3%</span>
+                        </div>
+                    </div>
+
+                    <div id="monitorAlertsList" class="alerts-stack"></div>
+
+                    <div class="two-col-grid" style="margin-top: 20px;">
+                        <div class="card">
+                            <div class="card-header"><h3>Predicted Probability Distribution</h3></div>
+                            <div class="chart-container chart-md"><canvas id="probDistChart"></canvas></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header"><h3>Daily Volume &amp; Average Risk</h3></div>
+                            <div class="chart-container chart-md"><canvas id="dailyVolumeChart"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="two-col-grid" style="margin-top: 20px;">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Feature Input Drift</h3>
+                                    <p class="card-desc">Standardized mean shift (z-score) vs. IBM HR training baseline.</p>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Feature</th>
+                                            <th>Baseline Mean</th>
+                                            <th>Live Mean</th>
+                                            <th>Z-Shift</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="driftTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Live Outcome Feedback</h3>
+                                    <p class="card-desc">Real-world accuracy calculated from outcomes recorded on the Risk Dashboard.</p>
+                                </div>
+                            </div>
+                            <div id="feedbackEmpty" class="empty-state compact">
+                                <p>No actual employee outcomes recorded yet. Open any record in the <strong>Risk Dashboard</strong> and mark whether they stayed or left to activate live precision/recall tracking.</p>
+                            </div>
+                            <div id="feedbackContent" class="hidden">
+                                <div class="mini-metrics" style="margin-bottom: 16px;">
+                                    <div><span>Accuracy</span><strong id="fbAcc">—</strong></div>
+                                    <div><span>Precision</span><strong id="fbPrec">—</strong></div>
+                                    <div><span>Recall</span><strong id="fbRec">—</strong></div>
+                                    <div><span>F1 Score</span><strong id="fbF1">—</strong></div>
+                                </div>
+                                <div class="confusion-grid">
+                                    <div class="cm-cell cm-good"><span>True Pos (Caught Leave)</span><strong id="cmTp">0</strong></div>
+                                    <div class="cm-cell cm-warn"><span>False Pos (Alerted Stay)</span><strong id="cmFp">0</strong></div>
+                                    <div class="cm-cell cm-warn"><span>False Neg (Missed Leave)</span><strong id="cmFn">0</strong></div>
+                                    <div class="cm-cell cm-good"><span>True Neg (Confirmed Stay)</span><strong id="cmTn">0</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 5: Admin & Access -->
+                <section id="view-admin" class="view hidden">
+                    <div class="card">
+                        <div class="card-header wrap">
+                            <div>
+                                <h3>User &amp; Role Management</h3>
+                                <p class="card-desc">Control RBAC access levels across Employee, HR Manager, and Admin roles.</p>
+                            </div>
+                            <div class="toolbar-actions">
+                                <button type="button" id="seedDemoBtn" class="btn btn-soft btn-sm">Restore Demo Cohort</button>
+                                <button type="button" id="clearDemoBtn" class="btn btn-danger-soft btn-sm">Clear Demo Cohort</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Department</th>
+                                        <th>Role</th>
+                                        <th>Last Sign-In</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminUsersBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="card-header">
+                            <div>
+                                <h3>Recent Audit Log</h3>
+                                <p class="card-desc">Security, authentication, scoring, and export events.</p>
+                            </div>
+                            <button type="button" id="refreshAuditBtn" class="btn btn-ghost btn-sm">Refresh</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>User</th>
+                                        <th>Action</th>
+                                        <th>Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="auditLogsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Employee Detail Drawer / Modal -->
+    <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <div class="modal-backdrop" data-close-modal="detailModal"></div>
+        <div class="modal-panel modal-lg">
+            <div class="modal-header">
+                <div>
+                    <div id="detailSub" class="result-meta">EMP-0000</div>
+                    <h3 id="detailTitle">Employee Detail</h3>
+                </div>
+                <button type="button" class="icon-btn" data-close-modal="detailModal" aria-label="Close modal">&times;</button>
+            </div>
+            <div id="detailBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Batch CSV Upload Modal -->
+    <div id="batchModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="batchTitle">
+        <div class="modal-backdrop" data-close-modal="batchModal"></div>
+        <div class="modal-panel">
+            <div class="modal-header">
+                <div>
+                    <h3 id="batchTitle">Batch Employee Risk Scoring</h3>
+                    <p class="card-desc">Upload a CSV file (up to 250 employees) with required HR columns.</p>
+                </div>
+                <button type="button" class="icon-btn" data-close-modal="batchModal" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="batchForm">
+                    <div class="upload-zone">
+                        <input id="batchFileInput" type="file" accept=".csv" required>
+                        <p>Required columns: <code>OverTime</code>, <code>JobLevel</code>, <code>JobRole</code>, <code>StockOptionLevel</code>, <code>Department</code>, <code>TotalWorkingYears</code>, <code>YearsWithCurrManager</code>, <code>MonthlyIncome</code>, <code>YearsInCurrentRole</code>, <code>WorkLifeBalance</code>, <code>NumCompaniesWorked</code>, <code>EducationField</code>.</p>
+                        <p class="form-footnote">Optional: <code>employee_ref</code>, <code>employee_name</code>, plus any advanced fields.</p>
+                    </div>
+                    <div id="batchResult" class="inline-alert hidden" style="margin-top: 12px;"></div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-soft" id="downloadTemplateBtn">Download Template CSV</button>
+                        <button type="submit" class="btn btn-primary" id="batchSubmitBtn">Score CSV</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script src="script.js"></script>
 </body>
 </html>
